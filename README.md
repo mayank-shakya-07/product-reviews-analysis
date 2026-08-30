@@ -15,31 +15,50 @@ product_reviews_analysis/
 ├── src/
 │   ├── scraper.py       # BeautifulSoup web scraper & data generator
 │   ├── analyzer.py      # NLTK preprocessing & VADER sentiment scoring
-│   └── visualizer.py    # Matplotlib/Seaborn visualization & reporting
+│   ├── visualizer.py    # Matplotlib/Seaborn visualization & reporting
+│   └── ml_model.py      # Scikit-learn Naive Bayes Rating Predictor
 │
 ├── data/                # Output directory for CSVs, PNGs, and Reports
 ├── main.py              # Main pipeline execution script
+├── app.py               # Streamlit Interactive Web Dashboard
+├── create_notebook.py   # Script to generate Jupyter Notebook
+├── Product_Reviews_Analysis.ipynb # Jupyter Notebook walkthrough
+├── Dockerfile           # Docker configuration for containerization
 ├── requirements.txt     # Python dependencies
 └── README.md
 ```
 
 ## How to Run
 
-1. **Install Dependencies**
-   Navigate to the project directory and install the required packages:
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 1. Local Python Environment
+Navigate to the project directory and install the required packages:
+```bash
+python -m venv venv
+source venv/bin/activate  # On Windows use: .\venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-2. **Execute the Pipeline**
-   Run the main script to start the scraping, analysis, and visualization process:
-   ```bash
-   python main.py
-   ```
-   *(Note: The first run may take a moment as NLTK downloads necessary linguistic datasets like 'punkt' and 'wordnet').*
+Execute the core pipeline:
+```bash
+python main.py
+```
 
-3. **View the Results**
-   Check the `data/` folder for:
+### 2. Interactive Streamlit Dashboard
+To launch the web interface and interact with the Machine Learning model:
+```bash
+streamlit run app.py
+```
+
+### 3. Docker Container
+To run the entire dashboard inside a Docker container (no local Python setup required):
+```bash
+docker build -t product-reviews-analyzer .
+docker run -p 8501:8501 product-reviews-analyzer
+```
+Navigate to `http://localhost:8501` in your browser.
+
+## View the Results
+Check the `data/` folder for:
    * `processed_reviews.csv`: The complete dataset with VADER scores.
    * `positive_wordcloud.png` & `negative_wordcloud.png`: Visual representation of common words.
    * `sentiment_distribution.png`: Bar chart of sentiment tiers.
