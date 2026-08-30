@@ -1,0 +1,14 @@
+Machine Learning Model: Naive Bayes Rating Predictor
+====================================================
+
+              precision    recall  f1-score   support
+
+           1       0.54      0.37      0.44       115
+           2       0.41      0.58      0.48        88
+           3       1.00      1.00      1.00       183
+           4       0.52      0.60      0.56       319
+           5       0.48      0.41      0.44       295
+
+    accuracy                           0.59      1000
+   macro avg       0.59      0.59      0.58      1000
+weighted avg       0.59      0.59      0.58      1000

@@ -1,0 +1,35 @@
+====================================================
+      ACTIONABLE PRODUCT FEEDBACK SUMMARY
+====================================================
+
+Total Reviews Analyzed: 5000
+
+SENTIMENT BREAKDOWN:
+--------------------
+- Positive: 3400 (68.0%)
+- Negative: 825 (16.5%)
+- Neutral: 775 (15.5%)
+
+PRIORITY HIGH-IMPACT BUG FIXES & DESIGN UPDATES:
+-------------------------------------------------
+Based on negative feedback analysis, the following areas require immediate engineering and product attention:
+
+-> ISSUE: Broken (Mentioned 219 times)
+   Recommendation: Investigate root cause and prioritize in next sprint.
+
+-> ISSUE: Button (Mentioned 219 times)
+   Recommendation: Investigate root cause and prioritize in next sprint.
+
+-> ISSUE: Support (Mentioned 219 times)
+   Recommendation: Investigate root cause and prioritize in next sprint.
+
+-> ISSUE: Screen (Mentioned 205 times)
+   Recommendation: Investigate root cause and prioritize in next sprint.
+
+-> ISSUE: Software (Mentioned 201 times)
+   Recommendation: Investigate root cause and prioritize in next sprint.
+
+-> ISSUE: Overheating (Mentioned 200 times)
+   Recommendation: Investigate root cause and prioritize in next sprint.
+
+Note: Please refer to the visual reports in the 'data/' folder for word clouds and n-gram distributions.
