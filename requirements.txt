@@ -11,3 +11,4 @@ scikit-learn
 streamlit
 fastapi
 uvicorn
+streamlit
