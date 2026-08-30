@@ -9,3 +9,5 @@ tqdm
 vaderSentiment
 scikit-learn
 streamlit
+fastapi
+uvicorn

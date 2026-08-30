@@ -49,7 +49,14 @@ To launch the web interface and interact with the Machine Learning model:
 streamlit run app.py
 ```
 
-### 3. Docker Container
+### 3. REST API (FastAPI)
+To expose your Machine Learning model as a production-ready REST API:
+```bash
+uvicorn api:app --reload
+```
+Navigate to `http://localhost:8000/docs` to see the auto-generated Swagger UI and test the API endpoints!
+
+### 4. Docker Container
 To run the entire dashboard inside a Docker container (no local Python setup required):
 ```bash
 docker build -t product-reviews-analyzer .
