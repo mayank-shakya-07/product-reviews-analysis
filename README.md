@@ -1,73 +1,102 @@
-# Web Scraping & Sentiment Analysis on Product Reviews
+# ⭐ Web Scraping & NLP Sentiment Analysis on Product Reviews
 
-This repository contains a full Python data pipeline for extracting product reviews, performing Natural Language Processing (NLP), and generating actionable visual reports for cross-functional teams.
+![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-red.svg)
+![Scikit-Learn](https://img.shields.io/badge/scikit--learn-Machine%20Learning-orange.svg)
+![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED.svg)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-## Project Highlights
-* **Web Scraping:** Utilizes `BeautifulSoup` and `requests` to build custom scrapers for extracting verified customer reviews, ratings, and timestamps. (Includes a robust dummy data generator for demonstration when live scraping is blocked).
-* **NLP Preprocessing:** Employs Python's `NLTK` library to run preprocessing pipelines including lowercase conversion, tokenization, stop-word removal, and lemmatization.
-* **Sentiment Analysis:** Implements VADER (Valence Aware Dictionary and sEntiment Reasoner) sentiment scoring to automatically classify customer feedback into positive, neutral, and negative tiers.
-* **Data Visualization & Reporting:** Leverages `matplotlib`, `seaborn`, and `wordcloud` to generate n-gram frequency distributions, word clouds, and bar charts. Highlights recurring product defect themes to prioritize high-impact bug fixes and design updates.
+## 📖 Description & Architecture
 
-## Project Structure
-```
+In the competitive e-commerce landscape, extracting actionable insights from thousands of customer reviews is critical for product engineering and design teams. 
+
+This project is an end-to-end **Data Engineering and Machine Learning** pipeline built for extracting, cleaning, and analyzing product reviews. The project automatically categorizes customer feedback into sentiment tiers, identifies recurring product defects, and uses a Machine Learning model to predict customer star ratings based purely on the text they write.
+
+### 🧠 Core Components:
+1. **Data Extraction:** A custom scraper (built with `BeautifulSoup`) capable of targeting e-commerce DOM structures to extract reviews, ratings, and timestamps. (Includes a robust mock-data generator for local testing without bot-blocking).
+2. **NLP Preprocessing Pipeline:** Utilizes `NLTK` to clean noisy text data via tokenization, stop-word removal, and lemmatization.
+3. **Sentiment Analysis:** Uses **VADER (Valence Aware Dictionary and sEntiment Reasoner)** to score the compound sentiment polarity of the text, categorizing them into Positive, Neutral, or Negative tiers.
+4. **Machine Learning Predictor:** Transforms text data into numerical vectors using **TF-IDF**, and trains a **Naive Bayes Classifier** (`scikit-learn`) to accurately predict a 1-5 star rating based on the review's content.
+5. **Interactive Dashboard:** A frontend **Streamlit** application allowing cross-functional teams to interact with the ML model and visualize insights (Word Clouds, N-Gram frequency distributions).
+
+---
+
+## 🏗️ Infrastructure & Containerization
+
+This project is fully containerized for seamless cross-platform deployment and includes a Continuous Integration (CI) pipeline.
+
+### Infrastructure Features:
+- **Dockerized Environment:** The entire application, including the ML model and the Streamlit frontend, is packaged into a lightweight Docker container.
+- **Docker Compose:** Simplifies local orchestration and port mapping.
+- **GitHub Actions (CI/CD):** Automated workflow located in `.github/workflows/ci.yml` that provisions an Ubuntu runner, installs dependencies, downloads NLTK corpora, and executes the pipeline to ensure artifact generation integrity on every push.
+
+---
+
+## 🚀 How to Run Locally
+
+### Option 1: Using Docker (Recommended)
+You don't need to install Python or any dependencies on your local machine. Just use Docker!
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/product-reviews-analysis.git
+   cd product-reviews-analysis
+   ```
+2. Build and run the container using Docker Compose:
+   ```bash
+   docker-compose up --build
+   ```
+3. Open your browser and navigate to `http://localhost:8501` to view the interactive dashboard!
+
+### Option 2: Using Python Virtual Environment
+1. Clone the repo and navigate to the directory.
+2. Create and activate a virtual environment:
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows use `venv\Scripts\activate`
+   ```
+3. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Run the data pipeline (to train the ML model and generate charts):
+   ```bash
+   python main.py
+   ```
+5. Launch the Streamlit Web App:
+   ```bash
+   streamlit run app.py
+   ```
+
+---
+
+## 📂 Project Structure
+
+```text
 product_reviews_analysis/
 │
+├── .github/workflows/   # CI/CD pipelines
 ├── src/
-│   ├── scraper.py       # BeautifulSoup web scraper & data generator
-│   ├── analyzer.py      # NLTK preprocessing & VADER sentiment scoring
-│   ├── visualizer.py    # Matplotlib/Seaborn visualization & reporting
-│   └── ml_model.py      # Scikit-learn Naive Bayes Rating Predictor
+│   ├── scraper.py       # Web scraping & synthetic data generation
+│   ├── analyzer.py      # NLTK preprocessing & VADER scoring
+│   ├── visualizer.py    # Matplotlib/Seaborn charting logic
+│   └── ml_model.py      # TF-IDF Vectorization & Naive Bayes classifier
 │
-├── data/                # Output directory for CSVs, PNGs, and Reports
-├── main.py              # Main pipeline execution script
-├── app.py               # Streamlit Interactive Web Dashboard
-├── create_notebook.py   # Script to generate Jupyter Notebook
-├── Product_Reviews_Analysis.ipynb # Jupyter Notebook walkthrough
-├── Dockerfile           # Docker configuration for containerization
+├── data/                # Generated datasets, serialized ML models, and images
+├── app.py               # Streamlit interactive web dashboard
+├── main.py              # Orchestration script for the data pipeline
+├── Dockerfile           # Docker container configuration
+├── docker-compose.yml   # Multi-container orchestration (if extended)
 ├── requirements.txt     # Python dependencies
-└── README.md
+└── README.md            # You are here!
 ```
 
-## How to Run
+---
 
-### 1. Local Python Environment
-Navigate to the project directory and install the required packages:
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows use: .\venv\Scripts\activate
-pip install -r requirements.txt
-```
+## 📈 Visual Outputs
 
-Execute the core pipeline:
-```bash
-python main.py
-```
-
-### 2. Interactive Streamlit Dashboard
-To launch the web interface and interact with the Machine Learning model:
-```bash
-streamlit run app.py
-```
-
-### 3. REST API (FastAPI)
-To expose your Machine Learning model as a production-ready REST API:
-```bash
-uvicorn api:app --reload
-```
-Navigate to `http://localhost:8000/docs` to see the auto-generated Swagger UI and test the API endpoints!
-
-### 4. Docker Container
-To run the entire dashboard inside a Docker container (no local Python setup required):
-```bash
-docker build -t product-reviews-analyzer .
-docker run -p 8501:8501 product-reviews-analyzer
-```
-Navigate to `http://localhost:8501` in your browser.
-
-## View the Results
-Check the `data/` folder for:
-   * `processed_reviews.csv`: The complete dataset with VADER scores.
-   * `positive_wordcloud.png` & `negative_wordcloud.png`: Visual representation of common words.
-   * `sentiment_distribution.png`: Bar chart of sentiment tiers.
-   * `recurring_defects.png`: N-gram chart highlighting specific product issues.
-   * `actionable_feedback_report.txt`: A summary text report ready for engineering and product teams.
+Once the pipeline runs, you will find the following generated in the `data/` folder:
+- **`sentiment_distribution.png`**: Bar charts representing overall product health.
+- **`recurring_defects.png`**: N-gram charts highlighting specific bugs (e.g., "battery dies", "screen cracked") for engineering teams.
+- **`actionable_feedback_report.txt`**: A text-based summary of prioritized issues.
+- **`confusion_matrix.png`**: Accuracy and misclassification mapping of the ML rating predictor.
